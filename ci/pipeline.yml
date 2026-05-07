@@ -1,0 +1,10 @@
+name: sentinelos-build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y live-build shellcheck
+      - run: shellcheck build/build.sh scripts/*.sh
+      - run: python3 -m py_compile scripts/social_guard.py

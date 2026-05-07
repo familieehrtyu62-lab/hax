@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+install -m 644 /etc/sentinel/sysctl/99-sentinel.conf /etc/sysctl.d/99-sentinel.conf
+install -m 644 /etc/sentinel/nftables/nftables.conf /etc/nftables.conf
+install -d /etc/systemd/system.conf.d
+install -m 644 /etc/sentinel/systemd/10-security.conf /etc/systemd/system.conf.d/10-security.conf
+install -d /etc/audit/rules.d
+install -m 640 /etc/sentinel/audit/rules-hardening.rules /etc/audit/rules.d/rules-hardening.rules
+
+# telemetry suppression
+systemctl mask apport.service whoopsie.service || true
+systemctl disable avahi-daemon cups cups-browsed ModemManager || true
+
+# enforce security services
+systemctl enable nftables apparmor auditd usbguard systemd-resolved
+
+# lock down crash/core dumps
+cat >/etc/security/limits.d/99-sentinel.conf <<LIMITS
+* hard core 0
+* soft core 0
+LIMITS
+
+# quarantine utility install
+install -m 0755 /etc/sentinel/scripts/quarantine.sh /usr/local/bin/sentinel-quarantine || true

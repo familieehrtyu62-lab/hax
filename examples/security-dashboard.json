@@ -1,0 +1,7 @@
+{
+  "threat_level": "medium",
+  "vpn": "connected",
+  "tor_mode": "off",
+  "quarantine_items": 2,
+  "last_scan": "2026-05-07T00:00:00Z"
+}
