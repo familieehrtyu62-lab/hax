@@ -1,0 +1,9 @@
+#include <tunables/global>
+
+/usr/local/bin/sentinel-quarantine {
+  #include <abstractions/base>
+  capability dac_override,
+  owner @{HOME}/.local/share/sentinel/quarantine/** rwk,
+  owner @{HOME}/Downloads/** rw,
+  /usr/bin/mv ixr,
+}
