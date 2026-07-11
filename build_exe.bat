@@ -1,9 +1,9 @@
 @echo off
 setlocal
 
-echo Building LeonAI executable...
-pyinstaller --onefile --name LeonAI leoniai_chatbot.py
+echo Building HeroClaw executable...
+pyinstaller --onefile --name HeroClaw hero_claw.py
 
 echo.
-echo Done. Executable is in dist\\LeonAI.exe
+echo Done. Executable is in dist\\HeroClaw.exe
 pause
