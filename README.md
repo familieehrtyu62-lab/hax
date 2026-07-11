@@ -1,6 +1,6 @@
-# LeonAI (Terminal Chatbot mit Ollama)
+# Hero-Claw (Terminal Chatbot mit Ollama)
 
-Ein terminalbasierter Chatbot mit deinem Branding **LeonAI**, der lokal über **Ollama** läuft und als **.exe** gebaut werden kann.
+Ein terminalbasierter Chatbot mit deinem Branding **Hero-Claw**, der lokal über **Ollama** läuft und als **.exe** gebaut werden kann.
 
 ## Voraussetzungen
 
@@ -31,7 +31,7 @@ pip install -r requirements.txt
    ```
 2. Chatbot starten:
    ```bash
-   python leoniai_chatbot.py
+   python hero_claw.py
    ```
 
 ## Befehle im Chat
@@ -48,7 +48,11 @@ build_exe.bat
 
 Danach liegt die Datei unter:
 
-- `dist/LeonAI.exe`
+- `dist/HeroClaw.exe`
+
+## Missbrauchsschutz
+
+Hero-Claw erkennt verdächtige Eingaben (z. B. Prompt-Injection und Anfragen nach illegalen oder schädlichen Inhalten). Bei wiederholtem Missbrauch deaktiviert sich die Software automatisch und verweigert den Dienst. Der Sperrstatus wird in `~/.hero_claw_state.json` gespeichert und kann nur durch manuelles Löschen dieser Datei aufgehoben werden.
 
 ## Hinweis
 
